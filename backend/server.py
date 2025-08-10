@@ -120,10 +120,14 @@ async def get_qdrant() -> AsyncQdrantClient:
             port=QDRANT_PORT,
             api_key=QDRANT_API_KEY,
             timeout=30.0,
-            prefer_grpc=True,
+            prefer_grpc=False,  # Use HTTP instead of gRPC
         )
         # sanity check
-        await qdrant_client.get_collections()
+        try:
+            await qdrant_client.get_collections()
+        except Exception as e:
+            # If Qdrant is not available, raise a more descriptive error
+            raise HTTPException(status_code=503, detail=f"Qdrant service unavailable: {str(e)}")
     return qdrant_client
 
 async def get_httpx() -> httpx.AsyncClient:
