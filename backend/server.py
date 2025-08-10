@@ -184,7 +184,7 @@ async def create_collection(req: CollectionCreateRequest):
     distance_map = {
         "Cosine": Distance.COSINE,
         "Dot": Distance.DOT,
-        "Euclidean": Distance.EUCLIDEAN,
+        "Euclidean": Distance.EUCLID,
     }
     if req.distance_metric not in distance_map:
         raise HTTPException(status_code=400, detail="invalid distance metric")
